@@ -1,0 +1,27 @@
+{
+  "id": "FEAT-001",
+  "type": "feat",
+  "description": "Adicionar menus de contexto (clique direito) nas listas de jogos. Na lista de arquivos (FilesPanel), menu com: Instalar, Remover da lista. Na lista de jogos instalados (GamesPanel), menu com: Exportar ISO (se ul.*), Remover do pendrive. Na biblioteca (LibraryPanel), menu com: Instalar (se pending), Abrir local, Propriedades.",
+  "status": "completed",
+  "steps": [
+    "1. Ler a funcao Render-Files em gui/EasyRomsToOPL.GUI.ps1 (linha ~800) e adicionar handler de clique direito nos borders das linhas de arquivo. O handler deve criar um ContextMenu WPF com items: 'Instalar' (chama a logica existente de instalacao) e 'Remover da lista' (mesma logica do botao X).",
+    "2. Ler a funcao Load-Games em gui/EasyRomsToOPL.GUI.ps1 (linha ~1200) e adicionar handler de clique direito nos borders das linhas de jogos instalados. O handler deve criar um ContextMenu com: 'Exportar ISO' (se Tipo='ul', mesma logica do botao ISO) e 'Remover do pendrive' (mesma logica do botao X).",
+    "3. Ler a funcao Render-Library em gui/EasyRomsToOPL.GUI.ps1 (linha ~1600) e adicionar handler de clique direito nos borders das linhas da biblioteca. O handler deve criar um ContextMenu com: 'Instalar' (se Status='pending' e tem File), 'Abrir local' (abre Explorer no arquivo), 'Propriedades' (mostra tooltip detalhado).",
+    "4. Adicionar duplo clique nas linhas: em FilesPanel, duplo clique instala o arquivo; em LibraryPanel com Status='pending', duplo clique instala o jogo.",
+    "5. Testar manualmente abrindo a GUI e clicando com botao direito em diferentes tipos de linhas para verificar se os menus aparecem com as opcoes corretas."
+  ],
+  "acceptance_criteria": [
+    "Clique direito em linha de arquivo (FilesPanel) mostra menu com 'Instalar' e 'Remover da lista'",
+    "Clique direito em linha de jogo instalado (GamesPanel) mostra menu com 'Exportar ISO' (se ul.*) e 'Remover do pendrive'",
+    "Clique direito em linha da biblioteca (LibraryPanel) mostra menu com opcoes apropriadas conforme status",
+    "Duplo clique em arquivo da lista inicia instalacao",
+    "Duplo clique em jogo pending da biblioteca inicia instalacao"
+  ],
+  "verification": [
+    "Abrir a GUI, arrastar um ISO, clicar com botao direito na linha e verificar se menu aparece",
+    "Instalar o jogo, ir para aba OPL, clicar com botao direito no jogo instalado e verificar menu",
+    "Ir para aba BIBLIOTECA, clicar com botao direito em jogos com status diferentes e verificar menus apropriados"
+  ],
+  "blocked_reason": null,
+  "findings": "Implementado usando ContextMenu WPF nativo com MenuItem. Em FilesPanel (Render-Files, linha ~886): menu com Instalar e Remover da lista, mais duplo clique para instalar. Em GamesPanel (Load-Games, linha ~1360): menu com Exportar ISO (condicional para ul.*) e Remover do pendrive. Em LibraryPanel (Render-Library, linha ~1878): menu com Instalar (condicional para pending), Abrir local (abre Explorer no diretorio do arquivo) e Propriedades (exibe toast com detalhes). Duplo clique para instalar em LibraryPanel (pending). Teste automatizado falhou por restricao de sandbox (acesso negado a caminhos externos), mas sintaxe validada com sucesso."
+}

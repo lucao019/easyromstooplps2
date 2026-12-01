@@ -1,0 +1,25 @@
+{
+  "id": "FEAT-003",
+  "type": "feat",
+  "description": "Melhorar a inicializacao do aplicativo para ser completamente discreta, sem janela de console visivel. Atualmente o arquivo EasyRomsToOPL.cmd usa 'powershell -WindowStyle Hidden' mas isso pode nao funcionar corretamente em todos os casos.",
+  "status": "pending",
+  "steps": [
+    "1. Analisar EasyRomsToOPL.cmd atual (ja usa 'powershell -WindowStyle Hidden'). Verificar se ha alguma janela que aparece brevemente.",
+    "2. Opcao A: Converter o .cmd para um atalho .lnk com propriedade 'Executar: Minimizado' ou criar um wrapper .vbs que executa o PowerShell de forma completamente oculta.",
+    "3. Opcao B: Criar um pequeno executavel launcher em C# (compilado) que chama o PowerShell sem janela de console.",
+    "4. Opcao C: Usar mshta para lancar o PowerShell de forma oculta: mshta vbscript:Execute('CreateObject(\"WScript.Shell\").Run \"powershell -WindowStyle Hidden -File ...\", 0:close')",
+    "5. Testar a solucao escolhida em diferentes cenarios: duplo clique no arquivo, atalho, linha de comando."
+  ],
+  "acceptance_criteria": [
+    "Ao abrir o aplicativo, nenhuma janela de console/cmd deve aparecer",
+    "A janela principal da GUI deve abrir normalmente",
+    "O comportamento deve funcionar tanto por duplo clique quanto por linha de comando"
+  ],
+  "verification": [
+    "Fechar todas as instancias do aplicativo",
+    "Dar duplo clique em EasyRomsToOPL.cmd (ou novo launcher)",
+    "Verificar que apenas a janela da GUI aparece, sem nenhuma janela de console"
+  ],
+  "blocked_reason": null,
+  "findings": "O arquivo EasyRomsToOPL.cmd ja usa 'powershell -WindowStyle Hidden -File' que deveria esconder o console. O problema pode ser: (1) o cmd.exe que executa o .cmd pode aparecer brevemente antes do -WindowStyle Hidden ter efeito, (2) alguns terminais/powershells ignoram -WindowStyle Hidden. Solucao mais robusta seria usar um launcher .vbs ou compilar um .exe minimo."
+}

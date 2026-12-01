@@ -1,0 +1,23 @@
+{
+  "project_type": "PowerShell WPF GUI para gerenciamento de jogos PS2 no OPL",
+  "language": "PowerShell 5.1+",
+  "build_system": "nenhum (script direto)",
+  "test_framework": "PowerShell Pester-like com assertions manuais em tests/Test-GuiUi.ps1",
+  "build_command": "nenhum - scripts rodam direto",
+  "test_command": "powershell -ExecutionPolicy Bypass -File tests/Test-GuiUi.ps1",
+  "verification_instructions": "1. Abrir a GUI com EasyRomsToOPL.cmd e verificar se nao aparece console\n2. Passar mouse sobre formatos na lista de arquivos e verificar tooltips\n3. Clicar com botao direito em jogos e verificar menus de contexto",
+  "snapshot_or_generated_files": null,
+  "setup_instructions": "Nenhum setup necessario - o projeto roda direto em PowerShell com WPF nativo do Windows",
+  "environment_constraints": "Requer Windows 10+ com WPF (PresentationFramework). Sons requerem 7-Zip/WinRAR para extrair RAR/7Z.",
+  "contribution_requirements": "Seguir estilo de codigo existente. Testes em tests/Test-GuiUi.ps1. Mudancas na GUI em gui/EasyRomsToOPL.GUI.ps1.",
+  "key_patterns": "WPF com XAML carregado via XamlReader. Handlers adicionados com Add_Click, Add_MouseLeftButtonUp. Tooltips em propriedade ToolTip. UI dinamica com filhos adicionados a Panels.",
+  "relevant_files": [
+    "gui/EasyRomsToOPL.GUI.ps1",
+    "gui/MainWindow.xaml",
+    "EasyRomsToOPL.cmd",
+    "gui/Worker.ps1",
+    "lib/UlFormat.ps1",
+    "lib/GameLibrary.ps1"
+  ],
+  "directory_structure": "gui/ contem interface WPF, lib/ contem logica de negocio (UlFormat.ps1, GameLibrary.ps1), tests/ contem testes de UI, tools/ contem scripts de build e utilitarios. O arquivo EasyRomsToOPL.cmd e o launcher principal."
+}

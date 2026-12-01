@@ -1,0 +1,7 @@
+{
+  "task_id": "task-menus-tooltips-inicializacao",
+  "task_description": "Adicionar menus de contexto (clique direito), tooltips explicativos de formatos e melhorar a inicializacao discreta do aplicativo EasyRomsToOPL",
+  "status": "in_progress",
+  "feature_order": ["FEAT-001", "FEAT-002", "FEAT-003"],
+  "blocked_reason": null
+}

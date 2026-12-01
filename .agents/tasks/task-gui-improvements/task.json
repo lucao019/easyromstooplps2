@@ -1,0 +1,7 @@
+{
+  "task_id": "task-gui-improvements",
+  "task_description": "Melhorar interface grafica do EasyRomsToOPL com inicializacao discreta, tooltips para formatos de arquivo e menus de contexto (clique direito) para jogos",
+  "status": "in_progress",
+  "feature_order": ["FEAT-001", "FEAT-002", "FEAT-003"],
+  "blocked_reason": null
+}

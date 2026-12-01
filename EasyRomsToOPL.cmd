@@ -1,18 +1,19 @@
 @echo off
 rem ---------------------------------------------------------------------------
-rem  EasyRomsToOPL - abre a interface grafica (sem janela de console)
+rem  EasyRomsToOPL - abre a interface grafica
+rem  Preferencia: launcher VBS via wscript (sem console extra).
+rem  Este .cmd ainda aparece num console ao ser aberto; para zero flash,
+rem  use o atalho "EasyRomsToOPL" ou abra o .vbs direto.
 rem ---------------------------------------------------------------------------
 setlocal
-set "LAUNCHER=%~dp0EasyRomsToOPL-Launcher.cmd"
+set "VBS=%~dp0EasyRomsToOPL-Launcher.vbs"
 set "GUI=%~dp0gui\EasyRomsToOPL.GUI.ps1"
 
-rem Usar o launcher principal que escolhe o melhor método
-if exist "%LAUNCHER%" (
-    call "%LAUNCHER%" %*
+if exist "%VBS%" (
+    wscript //B "%VBS%" %*
     exit /b %ERRORLEVEL%
 )
 
-rem Método antigo (fallback)
 if not exist "%GUI%" (
     echo Nao encontrei gui\EasyRomsToOPL.GUI.ps1
     echo Rode este arquivo de dentro da pasta do projeto.

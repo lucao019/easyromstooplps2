@@ -1,0 +1,29 @@
+{
+  "id": "FEAT-002",
+  "type": "feat",
+  "description": "Adicionar tooltips/explicacoes para cada formato de arquivo (.iso, .bin, .cue, .zip, .rar, .7z, ul.*) quando usuario passar mouse sobre os arquivos. Tooltips devem explicar formatos de forma contextual.",
+  "status": "in_progress",
+  "steps": [
+    "1. Identificar onde formatos sao exibidos: Render-Files (lista de arquivos arrastados) e Render-Library (biblioteca de jogos)",
+    "2. Criar funcao helper Get-FormatDescription($extension) que retorna descricao apropriada para cada formato",
+    "3. Em Render-Files, adicionar ToolTip no elemento que mostra o nome do arquivo com descricao do formato",
+    "4. Em Render-Library, melhorar tooltips existentes com informacao de formato quando aplicavel",
+    "5. Adicionar tooltips para status 'OK', 'JA', 'ERR' explicando significado de cada um",
+    "6. Testar tooltips em diferentes tipos de arquivo"
+  ],
+  "acceptance_criteria": [
+    "Ao passar mouse sobre arquivo .iso, tooltip explica que e 'Imagem de disco PS2/PS1'",
+    "Ao passar mouse sobre arquivo .bin/.cue, tooltip explica formato de CD/DVD com multiplas faixas",
+    "Ao passar mouse sobre arquivo .zip/.rar/.7z, tooltip explica que sera extraido ao instalar",
+    "Ao passar mouse sobre 'OK', tooltip explica 'Arquivo valido para instalacao'",
+    "Ao passar mouse sobre 'JA', tooltip explica 'Jogo ja instalado no OPL'",
+    "Ao passar mouse sobre 'ERR', tooltip explica 'Arquivo invalido ou corrompido'"
+  ],
+  "verification": [
+    "Abrir GUI e arrastar arquivos de diferentes formatos",
+    "Passar mouse sobre cada tipo de arquivo e verificar tooltips",
+    "Verificar que tooltips aparecem em diferentes secoes (lista de arquivos, biblioteca)"
+  ],
+  "blocked_reason": null,
+  "findings": "O projeto ja tem glossario completo na funcao Render-Help com explicacoes de todos formatos. Pode reutilizar esse texto. Tooltips ja sao usados em varios controles (drive chips, botoes). Pattern existente: propriedade ToolTip nos elementos WPF."
+}

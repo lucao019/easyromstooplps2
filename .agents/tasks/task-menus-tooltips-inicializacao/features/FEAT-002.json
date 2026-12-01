@@ -1,0 +1,26 @@
+{
+  "id": "FEAT-002",
+  "type": "feat",
+  "description": "Adicionar tooltips explicativos para cada formato de arquivo (.iso, .zip, .rar, .7z, ul.*) quando o usuario passar o mouse sobre as linhas na lista de arquivos e na biblioteca. Os tooltips devem explicar o formato de forma contextual.",
+  "status": "in_progress",
+  "steps": [
+    "1. Identificar onde os formatos sao exibidos: Render-Files (linha ~800) mostra 'OK'/'JA'/'ERR' e nome do arquivo; Render-Library (linha ~1600) mostra nome, tamanho e status.",
+    "2. Criar uma funcao helper Get-FormatTooltip([string]$Extension) que retorna descricao apropriada: .iso='Imagem de disco PS2/PS1, pronta para instalar', .zip/.rar/.7z='Compactado - sera extraido ao instalar', ul.*='Formato OPL - ja dividido em pedacos de 1 GiB'.",
+    "3. Em Render-Files, adicionar ToolTip no Border ou no StackPanel do nome do arquivo com descricao do formato baseado na extensao do arquivo.",
+    "4. Em Render-Library, o ToolTip ja existe (mostra caminho e arquivo). Enriquecer com informacao de formato quando aplicavel.",
+    "5. No texto da etiqueta de formato (OK/JA/ERR em FilesPanel), adicionar ToolTip especifico explicando o que significa cada status."
+  ],
+  "acceptance_criteria": [
+    "Ao passar mouse sobre linha de arquivo .iso, tooltip explica que e imagem de disco",
+    "Ao passar mouse sobre linha de arquivo .zip/.rar/.7z, tooltip explica que sera extraido ao instalar",
+    "Ao passar mouse sobre etiqueta 'OK', tooltip explica que o arquivo esta valido para instalar",
+    "Ao passar mouse sobre etiqueta 'JA', tooltip explica que o jogo ja esta no OPL",
+    "Ao passar mouse sobre etiqueta 'ERR', tooltip explica que o arquivo e invalido"
+  ],
+  "verification": [
+    "Abrir a GUI, arrastar arquivos de diferentes formatos (.iso, .zip), passar mouse sobre as linhas e verificar tooltips explicativos",
+    "Verificar que tooltips aparecem em diferentes tipos de status (OK, JA, ERR)"
+  ],
+  "blocked_reason": null,
+  "findings": "O projeto ja tem um glossario completo na funcao Render-Help (linha ~230) com explicacoes de todos os formatos. Pode reutilizar esse texto nos tooltips. Tooltips ja sao usados em varios lugares (drive chips, botao ISO, botao X, filtros da biblioteca)."
+}

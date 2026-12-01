@@ -1,0 +1,33 @@
+{
+  "id": "FEAT-003",
+  "type": "feat",
+  "description": "Implementar funcionalidades de clique direito (context menus) para jogos/discos detectados. Menus contextuais para: lista de arquivos arrastados, jogos instalados na unidade OPL, jogos na biblioteca.",
+  "status": "pending",
+  "steps": [
+    "1. Analisar funcao Render-Files (~linha 800) - adicionar handler de MouseRightButtonUp nos borders das linhas",
+    "2. Criar ContextMenu WPF para lista de arquivos: opcoes 'Instalar' (chama logica existente) e 'Remover da lista' (remove arquivo da lista)",
+    "3. Analisar funcao Load-Games (~linha 1200) - adicionar handler de clique direito para jogos instalados",
+    "4. Criar ContextMenu para jogos instalados: 'Exportar ISO' (para ul.*) e 'Remover do pendrive' (remove jogo)",
+    "5. Analisar funcao Render-Library (~linha 1600) - adicionar handler de clique direito para jogos na biblioteca",
+    "6. Criar ContextMenu para biblioteca: 'Instalar' (se status pending), 'Mover', 'Abrir local', 'Propriedades'",
+    "7. Implementar duplo clique nas linhas para acoes rapidas (instalar)",
+    "8. Testar todos os menus em diferentes cenarios"
+  ],
+  "acceptance_criteria": [
+    "Clique direito em arquivo na lista mostra menu com 'Instalar' e 'Remover da lista'",
+    "Clique direito em jogo instalado mostra menu com 'Exportar ISO' (se ul.*) e 'Remover do pendrive'",
+    "Clique direito em jogo na biblioteca mostra menu com opcoes apropriadas conforme status",
+    "Duplo clique em arquivo instala o jogo",
+    "Duplo clique em jogo pending da biblioteca instala o jogo",
+    "Menu 'Abrir local' abre Explorer no diretorio do arquivo",
+    "Menu 'Propriedades' mostra detalhes do jogo"
+  ],
+  "verification": [
+    "Abrir GUI, arrastar ISO, clicar com botao direito na linha e verificar menu",
+    "Instalar jogo, ir para aba OPL, clicar com botao direito no jogo e verificar menu",
+    "Ir para aba BIBLIOTECA, clicar com botao direito em jogos e verificar menus",
+    "Testar duplo clique em diferentes tipos de linhas"
+  ],
+  "blocked_reason": null,
+  "findings": "WPF suporta ContextMenu nativo. Pattern: criar System.Windows.Controls.ContextMenu com MenuItem filhos, atribuir ao ContextMenu propriedade do elemento. Handlers de mouse: Add_MouseRightButtonUp. Logica de instalacao ja existe nos botoes existentes."
+}

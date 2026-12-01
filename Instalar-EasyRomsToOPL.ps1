@@ -205,14 +205,14 @@ function New-AppShortcut {
     }
 
     $lnk = $shell.CreateShortcut($Path)
-    
-    # Usar o launcher se existir (melhor ocultação de console)
-    $launcherScript = Join-Path $Target 'EasyRomsToOPL-Launcher.ps1'
-    if (Test-Path -LiteralPath $launcherScript) {
-        $lnk.TargetPath = $powershellExe
-        $lnk.Arguments = "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File `"$launcherScript`""
+
+    # Preferir o launcher VBS via wscript.exe: processo grafico nativo,
+    # nenhum console e criado (zero flash). Fallback: powershell escondido.
+    $vbsLauncher = Join-Path $Target 'EasyRomsToOPL-Launcher.vbs'
+    if (Test-Path -LiteralPath $vbsLauncher) {
+        $lnk.TargetPath = Join-Path $env:SystemRoot 'System32\wscript.exe'
+        $lnk.Arguments = '"' + $vbsLauncher + '"'
     } else {
-        # Fallback para o método antigo
         $lnk.TargetPath = $powershellExe
         $lnk.Arguments = "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File `"$guiScript`""
     }
